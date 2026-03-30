@@ -1,5 +1,5 @@
 
-/*const data_start = [
+const data_start = [
     //Созвездие Рысь
     [
         ['2%', '91.4%'],
@@ -62,9 +62,9 @@ point_stars.forEach((star, index) => {
             }
         }
     })
-})*/
+})
 
-let windowWidth = window.innerWidth
+/*let windowWidth = window.innerWidth
 
 const star_canvas = document.querySelector('#points-wrap')
 const star_ctx = star_canvas.getContext('2d')
@@ -300,7 +300,7 @@ if(windowWidth <= 475){
             star_ctx.drawImage(star_7, 459, 199, 40, 40)
         }
     }
-}
+}*/
 
 const data_stars = [
     ['2%', '30px'],
@@ -400,11 +400,19 @@ function draw_ray(choice, i){
         meteor_ctx.strokeStyle = '#FFBC27';
         meteor_ctx.lineWidth = 80;  
         meteor_ctx.stroke();
-        grass_comlete()
+        meteor_comlete()
     }
 }
 
-function grass_comlete(){
+function meteor_comlete(){
+    let cursor = document.querySelector('.info img')
+    cursor.style.display = 'none'
+    let hint_rotate = document.querySelector('.info h2')
+    hint_rotate.style.display = 'none'
+    let meteor_sign = document.querySelector('.info h1')
+    meteor_sign.innerText = 'Свет отражается для доставки на Землю'
+    meteor_sign.style.width = '550px'
+    meteor_canvas.style.marginTop = '350px'
     hint.style.display = 'none'
     let fireflies_sign = document.querySelector('.fireflies-sign')
     fireflies_sign.innerText = 'Свет не доставлен'
@@ -415,15 +423,30 @@ function grass_comlete(){
     drop_firefly.style.opacity = '1'
     drop_firefly.style.top = '-50px'
     for (let i = 0; i < 20; i++){
-            
+        const firefly = document.createElement('div') 
+        firefly.className = 'rel firefly'
+        let width = Math.floor(Math.random() * (154 - 77 + 1)) + 77;
+        let top = Math.floor(Math.random() * (-500 - -2500 + 1)) + -2500;
+        let left = Math.floor(Math.random() * (90 - 0 + 1)) + 0;
+        firefly.style.width = width + 'px'
+        firefly.style.top = top + 'px'
+        firefly.style.left = left + '%'
+        firefly.style.height = '180px';
+        grass.append(firefly)  
     }
+    /*grass.addEventListener('mousemove', (event) => {
+        const fireflies_data = document.querySelectorAll('.firefly')
+        console.log(fireflies_data)
+        fireflies_data.forEach((firefly) => {
+            let x = firefly.offsetLeft + (firefly.offsetWidth / 2)
+            let y = firefly.offsetTop + (firefly.offsetHeight / 2)
+            let rad = Math.atan2(event.pageX - x, event.pageY - y)
+            let rotate = rad * (180 / Math.PI) * -1
+            firefly.style.transform = 'rotate(' + rotate + 'deg)'
+        })
+
+    })*/
 }
-
-
-
-
-
-
 
 let hint = document.querySelector('.hint')
 let hint_counter = 1;
@@ -444,3 +467,74 @@ hint.addEventListener('click', (event) => {
         hint.style.borderRadius = '50%'
     }
 })
+
+const anglerfishs = document.querySelector('.anglerfishs')
+const light = document.querySelector('#light')
+
+for (let i = 0; i < 500; i++){
+    const dark = document.createElement('div') 
+    dark.className = 'rel dark'
+    let top = Math.floor(Math.random() * (1050 - 0 + 1)) + 0;
+    let left = Math.floor(Math.random() * (90 - 0 + 1)) + 0;
+    dark.style.top = top + 'px'
+    dark.style.left = left + '%'
+    anglerfishs.append(dark)  
+}
+
+let startMouseX = 0;
+let startMouseY = 0;
+
+let startOffsetLeft = 0;
+let startOffsetTop = 0;
+
+let isDrag = false;
+
+light.addEventListener('mousedown', (event) => {
+    console.log('down')
+    startMouseX = event.pageX;
+    startMouseY = event.pageY;
+
+    startOffsetLeft = light.offsetLeft;
+    startOffsetTop = light.offsetTop;
+
+    isDrag = true;
+
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+})
+let darks = document.querySelectorAll('.dark')
+
+console.log(darks.length)
+function onMouseMove(event) {
+    if (isDrag == true) {
+        const deltaX = event.pageX - startMouseX;
+        const deltaY = event.pageY - startMouseY;
+
+        let newLeft = startOffsetLeft + deltaX;
+        let newTop = startOffsetTop + deltaY;
+
+        let maxLeft = anglerfishs.offsetWidth - light.offsetWidth;
+        let maxTop = anglerfishs.offsetHeight - light.offsetHeight;
+
+        newLeft = Math.max(0, Math.min(maxLeft, newLeft));
+        newTop = Math.max(0, Math.min(maxTop, newTop));
+
+        light.style.left = `${newLeft}px`;
+        light.style.top = `${newTop}px`;
+
+        let dark = document.querySelector('.dark')
+        anglerfishs.appendChild(dark);
+        setTimeout(() => {
+            dark.remove();
+        }, 0)
+    }
+}
+
+
+function onMouseUp(event) {
+    isDrag = false;
+    document.removeEventListener('mousemove', onMouseMove);
+    document.removeEventListener('mouseup', onMouseUp);
+    let anglerfish_sign = document.querySelector('.anglerfish-sign')
+    anglerfish_sign.innerText = 'Во все уголки Земли'
+}
