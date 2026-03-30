@@ -1,0 +1,269 @@
+.container{
+    max-width: 1680px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.bgc-db{
+    background-color: #040037;
+}
+
+.bgc-ly{
+    background-color: #FFEDCA;
+}
+
+.bgc-dg{
+    background-color: #3C5B4B;
+}
+
+.fc-y{
+    color: #FFBC27;
+}
+
+.pattern{
+    background-image: url(../images/pattern.svg);
+    background-size: 40%;
+    height: 1050px;
+}
+
+.gradient-db-ly{
+    background: linear-gradient(#040037, #FFEDCA);
+    height: 1600px;
+}
+
+.gradient-dg-db{
+    background: linear-gradient(#3C5B4B, #040037);
+}
+
+.rel{
+    position: relative;
+}
+
+.point-stars{
+    height: 1050px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.points-wrap {
+    width: 64vw;
+    height: 52.6vw;
+    position: relative;
+}
+
+.point-star{
+    position: absolute;
+    width: 4.4%;
+    height: 76px;
+    background-image: url('../images/point-star.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.point-star.active{
+    background-image: url('../images/next-point-star.svg');
+    cursor: pointer;
+}
+
+.point-star.complete{
+    background-image: url('../images/complete-point-star.svg');
+}
+
+#point-star-sign{
+    top: -10%;
+}
+
+.star{
+    width: 6.5%;
+    height: 110px;
+    background-image: url(../images/star.svg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-size: 100%;
+}
+
+.small-star{
+    width: 4.8%;
+    height: 80px;
+}
+
+.meteorites{
+    height: 1600px;
+    margin-top: -760px;
+}
+
+.meteorites div img{
+        height: 187px;
+        width: 13.6%;
+    }
+
+#mirror-0{
+    left: 43%;
+    top: 290px;
+    z-index: 2;
+}
+
+#mirror-1{
+    left: 9%;
+    top: 445px;
+    z-index: 2;
+}
+
+#mirror-2{
+    left: 72.8%;
+    top: 520px;
+    z-index: 2;
+}
+
+#mirror-3{
+    left: 39.5%;
+    top: 660px;
+    z-index: 2;
+}
+
+.meteorit-0{
+    left: 13.4%;
+    top: -600px;
+}
+
+.meteorit-1{
+    left: 16.8%;
+    top: -1350px;
+}
+
+.meteorit-2{
+    left: 31.2%;
+    top: -800px;
+}
+
+.meteorit-3{
+    left: 46.8%;
+    top: -1000px;
+}
+
+#meteors-light{
+    top: -2257px;
+    margin-bottom: -1800px;
+}
+
+.info{
+    margin-top: -1250px;
+    margin-bottom: 1250px;
+}
+
+.info img{
+    left: 50%;
+    top: -25px;
+    z-index: 3;
+}
+
+.info h1{
+    top: 50px;
+    left: 40%;
+}
+
+.info h2{
+    left: 54%;
+}
+
+.drop-firefly{
+    top: -145px;
+    left: 41%;
+    width: 263px;
+    height: 329px;
+    opacity: 0;
+
+}
+
+.grass{
+    background-image: url(../images/dark-grass.png);
+    background-repeat: repeat-x;
+    background-position: center 560px;
+    background-size: 25%;
+    height: 1050px;
+    
+}
+
+.fireflies{
+    height: 1050px;
+}
+
+.fireflies-sign{
+    color: #3C5B4B;
+    opacity: 0.7;
+    text-align: center;
+}
+
+.hint-sign{
+    color: #3C5B4B;
+    opacity: 0.7;
+}
+
+.hint{
+    width: 95px;
+    height: 95px;
+    border: 3px dashed #FFBC27;
+    left: 90%;
+    border-radius: 50%;
+    top: -30px;
+}
+
+.hint img{
+    padding: 10px 20px;
+}
+
+.hint h1{
+    padding: 15px 25px;
+}
+
+.jellyfish{
+    height: 1050px;
+    background-image: url(../images/jellyfish-background.png);
+    background-size: 77%;
+    background-repeat: repeat-x;
+    background-position: center;
+}
+
+.anglerfishs{
+    height: 1050px;
+}
+
+.anglerfish{
+    width: 72%;
+    height: 937px;
+    background-image: url(../images/anglerfish.svg);
+    background-size: cover;
+}
+
+.anglerfish-sign{
+    opacity: 0.7;
+    text-align: center;
+}
+
+#anglerfish-1{
+    left: -40%;
+    top: -50px;
+}
+
+#anglerfish-2{
+    transform: scale(-1, 1);
+    left: 40%;
+    top: -550px;
+}
+
+.footer{
+    height: 320px;
+    display: flex;
+    justify-content: space-between;
+    padding: 60px;
+}
+
+.footer-text{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: space-between;
+}

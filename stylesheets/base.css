@@ -1,0 +1,47 @@
+@font-face {
+    font-family: 'TT Ramillas Edu';
+    src: url('../fonts/TTRamillasEdu-ExtraBold.eot');
+    src: url('../fonts/TTRamillasEdu-ExtraBold.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/TTRamillasEdu-ExtraBold.woff2') format('woff2'),
+        url('../fonts/TTRamillasEdu-ExtraBold.woff') format('woff'),
+        url('../fonts/TTRamillasEdu-ExtraBold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Palatino Linotype';
+    src: url('../fonts/PalatinoLinotype-Roman.eot');
+    src: url('../fonts/PalatinoLinotype-Roman.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/PalatinoLinotype-Roman.woff2') format('woff2'),
+        url('../fonts/PalatinoLinotype-Roman.woff') format('woff'),
+        url('../fonts/PalatinoLinotype-Roman.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Palatino Linotype';
+    color: #FFEDCA;
+}
+
+p{
+    font-size: 40px;
+    line-height: 110%;
+}
+
+h1{
+    font-family: 'TT Ramillas Edu';
+    font-size: 48px;
+}
+
+h2{
+    font-family: 'TT Ramillas Edu';
+    font-size: 36px;
+}

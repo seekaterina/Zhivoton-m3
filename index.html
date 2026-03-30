@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Животон</title>
+    <link rel="stylesheet" href="stylesheets/style.css"><link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="javascript/script.js" defer>
+    </script>
+</head>
+<body>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+            }
+        }
+    </script>
+    <div class="bgc-db pattern">
+        <div class="container">
+            <div class="point-stars">
+                <canvas id="points-wrap" height="884px" width="1075px">
+                    <!-- <div class="point-star active"></div>
+                    <div class="point-star"></div>
+                    <div class="point-star"></div>
+                    <div class="point-star"></div>
+                    <div class="point-star"></div>
+                    <div class="point-star"></div>
+                    <div class="point-star"></div> -->
+                </canvas>
+                <h1 id="point-star-sign" class="fc-y rel">Соберите созвездие</h1>
+            </div>
+        </div>
+    </div>
+    <div class="gradient-db-ly">
+        <div class="container">
+            <div>
+                <div class="star rel"></div>
+                <div class="star small-star rel"></div>
+                <div class="star rel"></div>
+                <div class="star small-star rel"></div>
+                <div class="star rel"></div>
+                <div class="star small-star rel"></div>
+                <div class="star small-star rel"></div>
+                <div class="star rel"></div>
+            </div>
+            <div class="meteorites">
+                <div>
+                    <img class="rel meteorit" id="mirror-0" src="images/mirror.svg">
+                </div>
+                <div>
+                    <img class="rel meteorit" id="mirror-1" src="images/mirror.svg">
+                </div>
+                <div>
+                    <img class="rel meteorit" id="mirror-2" src="images/mirror.svg">
+                </div>
+                <div>
+                    <img class="rel meteorit" id="mirror-3" src="images/mirror.svg">
+                </div>
+            </div>
+            <div class="meteors">
+                <img class="meteorit-0 rel meteor" src="images/small-meteorit.svg">
+                <img class="meteorit-1 rel meteor" src="images/small-meteorit.svg">
+                <img class="meteorit-2 rel meteor" src="images/small-meteorit.svg">
+                <img class="meteorit-3 rel meteor" src="images/small-meteorit.svg">
+            </div>
+            <div class="info">
+                <img class="rel" src="images/cursor.svg">
+                <h2 class="fc-y rel">Провернуть</h2>
+                <h1 class="fc-y rel">Направьте луч</h1>
+            </div>
+            <canvas class="rel" id="meteors-light" height="1600px" width="1680px"></canvas>
+        </div>
+    </div>
+    <div class="bgc-ly grass">
+        <div class="container">
+            <div class="fireflies">
+                <h1 class="fireflies-sign rel">Свет не доставлен</h1>
+                <div class="hint rel">
+                    <img src="images/hint.svg">
+                </div>
+                <img class="rel drop-firefly" src="images/drop-firefly.png">
+            </div>
+        </div>
+    </div>
+    <div class="bgc-dg jellyfish">
+        <!-- <script type="module">
+            import * as THREE from 'three';
+            import { GLTFLoader } from 'https://unpkg.com/three@0.128.0/examples/jsm/loaders/GLTFLoader.js';
+            import { OrbitControls } from 'https://unpkg.com/three@0.128.0/examples/jsm/controls/OrbitControls.js';
+            
+            const container = document.querySelector('.jellyfish');
+
+            // Создание сцены
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x111111);
+            
+            // Создание камеры
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(2, 2, 5);
+            camera.lookAt(0, 0, 0);
+            
+            // Создание рендерера
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            document.body.appendChild(renderer.domElement);
+            
+            // Управление камерой
+            const controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            
+            // Освещение
+            const ambientLight = new THREE.AmbientLight(0x404040);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(1, 2, 1);
+            scene.add(directionalLight);
+
+            const loader = new GLTFLoader(); // GLTFLoader уже импортирован
+        
+            // Проверка существования файла и правильный путь
+            loader.load('images/jellyfish.glb', 
+                (gltf) => {
+                    scene.add(gltf.scene);
+                    console.log('Модель успешно загружена');
+                    
+                    // Опционально: центрируем модель
+                    const box = new THREE.Box3().setFromObject(gltf.scene);
+                    const center = box.getCenter(new THREE.Vector3());
+                    gltf.scene.position.sub(center);
+                    
+                    // Опционально: масштабируем если нужно
+                    // gltf.scene.scale.set(0.5, 0.5, 0.5);
+                },
+                (xhr) => {
+                    // Прогресс загрузки
+                    const percent = (xhr.loaded / xhr.total * 100).toFixed(2);
+                    console.log(`${percent}% загружено`);
+                },
+                //(error) => {
+                    //console.error('Ошибка загрузки модели:', error);
+                    // Добавляем информативное сообщение об ошибке
+                    //console.error('Проверьте:');
+                    //console.error('1. Путь к файлу: images/jellyfish.glb');
+                    //console.error('2. Существует ли файл');
+                    //console.error('3. Правильный ли формат (GLB/GLTF)');
+                //}
+            );
+            
+            // Анимация
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animate();
+            
+            // Адаптация под размер окна
+            window.addEventListener('resize', onWindowResize, false);
+            function onWindowResize() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+        </script> -->
+    </div>
+    <div class="gradient-dg-db">
+        <div class="container anglerfishs">
+            <h1 class="anglerfish-sign fc-y">Осветите пространство</h1>
+            <div id="anglerfish-1" class="anglerfish rel"></div>
+            <div id="anglerfish-2" class="anglerfish rel"></div>
+        </div>
+    </div>
+    <div class="bgc-db">
+        <div class="container">
+            <div class="footer">
+                <div class="footer-text">
+                    <p>Сергеева Екатерина</p>
+                    <p>куратор: Евдокимов Станислав <br>технолог: Сыров Юрий</p>
+                </div>
+                <img src="images/hse-logo.svg">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
